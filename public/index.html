@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>রোগী স্বাস্থ্য সিস্টেম | Patient Health System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🏥 রোগী স্বাস্থ্য নির্ণয় সিস্টেম</h1>
+                <p class="subtitle">Patient Health Diagnosis System</p>
+                <p class="description">আপনার লক্ষণ ভিত্তিতে রোগ নির্ণয় এবং ওষুধ সুপারিশ পান</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="row">
+                <!-- Left Column - Input Form -->
+                <div class="left-column">
+                    <div class="card">
+                        <h2>📋 রোগীর তথ্য প্রবেশ করুন</h2>
+                        
+                        <form id="diagnoseForm">
+                            <!-- Patient Info -->
+                            <div class="form-group">
+                                <label for="patientName">নাম *</label>
+                                <input type="text" id="patientName" name="patientName" required placeholder="রোগীর নাম">
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="age">বয়স *</label>
+                                    <input type="number" id="age" name="age" required min="1" max="120" placeholder="বছর">
+                                </div>
+                                <div class="form-group">
+                                    <label for="gender">লিঙ্গ *</label>
+                                    <select id="gender" name="gender" required>
+                                        <option value="">নির্বাচন করুন</option>
+                                        <option value="male">পুরুষ</option>
+                                        <option value="female">মহিলা</option>
+                                        <option value="other">অন্যান্য</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Symptoms Selection -->
+                            <div class="form-group">
+                                <label for="symptomInput">লক্ষণ / সমস্যা যোগ করুন *</label>
+                                <div class="symptom-input-container">
+                                    <input 
+                                        type="text" 
+                                        id="symptomInput" 
+                                        placeholder="টাইপ করে লক্ষণ খুঁজুন"
+                                        autocomplete="off"
+                                    >
+                                    <button type="button" id="addSymptomBtn" class="btn-small">যোগ করুন</button>
+                                    <div id="symptomSuggestions" class="suggestions"></div>
+                                </div>
+
+                                <div id="selectedSymptoms" class="selected-symptoms">
+                                    <!-- Selected symptoms will appear here -->
+                                </div>
+                            </div>
+
+                            <!-- Duration -->
+                            <div class="form-group">
+                                <label for="duration">কতদিন ধরে এই সমস্যা?</label>
+                                <select id="duration" name="duration">
+                                    <option value="">নির্বাচন করুন</option>
+                                    <option value="less_than_2_days">২ দিনের কম</option>
+                                    <option value="2_to_7_days">২-৭ দিন</option>
+                                    <option value="1_to_4_weeks">১-৪ সপ্তাহ</option>
+                                    <option value="more_than_4_weeks">৪ সপ্তাহের বেশি</option>
+                                </select>
+                            </div>
+
+                            <!-- Severity -->
+                            <div class="form-group">
+                                <label>সমস্যার তীব্রতা</label>
+                                <div class="radio-group">
+                                    <label><input type="radio" name="severity" value="mild"> হালকা</label>
+                                    <label><input type="radio" name="severity" value="moderate" checked> মাঝারি</label>
+                                    <label><input type="radio" name="severity" value="severe"> গুরুতর</label>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-primary">রোগ নির্ণয় করুন</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Right Column - Results -->
+                <div class="right-column">
+                    <div id="resultsContainer" class="card results-card" style="display:none;">
+                        <h2>🔍 নির্ণয় ফলাফল</h2>
+                        
+                        <div id="diagnosticResults"></div>
+
+                        <div id="medicinesSection" style="display:none;">
+                            <h3>💊 প্রস্তাবিত ওষুধসমূহ</h3>
+                            <div id="medicinesList"></div>
+                        </div>
+
+                        <div id="adviceSection" style="display:none;">
+                            <h3>💡 সাধারণ পরামর্শ</h3>
+                            <p id="adviceText"></p>
+                        </div>
+
+                        <div id="warningSection" style="display:none;" class="warning-box">
+                            <h3>⚠️ সাবধানী বার্তা</h3>
+                            <p id="warningText"></p>
+                        </div>
+
+                        <button id="printResultsBtn" class="btn-secondary">প্রিন্ট করুন</button>
+                        <button id="resetBtn" class="btn-secondary">নতুন শুরু করুন</button>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div id="emptyState" class="card empty-state">
+                        <div class="empty-icon">📝</div>
+                        <h3>লক্ষণ নির্বাচন করুন</h3>
+                        <p>বাম পাশে আপনার লক্ষণ যোগ করুন এবং রোগ নির্ণয় করতে "রোগ নির্ণয় করুন" ক্লিক করুন।</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>⚠️ <strong>দাবি:</strong> এই সিস্টেম শুধুমাত্র তথ্যপূর্ণ উদ্দেশ্যে। সঠিক চিকিৎসার জন্য সর্বদা যোগ্য চিকিৎসকের পরামর্শ নিন।</p>
+            <p>&copy; 2024 Patient Health System. সকল অধিকার সংরক্ষিত।</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
